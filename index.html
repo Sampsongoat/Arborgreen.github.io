@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ArborGreen Foundation - A school club dedicated to donating books and materials to communities in need. Join us in making a difference through education.">
+    <meta name="keywords" content="book donation, school club, community service, education, literacy, ArborGreen Foundation">
+    <title>ArborGreen Foundation - Empowering Communities Through Education</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-green: #2d5016;
+            --secondary-green: #3d6b27;
+            --accent-green: #5a8c3a;
+            --light-green: #e8f5e0;
+            --earth-brown: #7a6952;
+            --light-cream: #fafaf8;
+            --dark-text: #1a1a1a;
+            --accent-gold: #c9a961;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+            color: var(--dark-text);
+            background-color: var(--light-cream);
+            line-height: 1.8;
+            letter-spacing: 0.3px;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-green) 0%, var(--secondary-green) 100%);
+            color: white;
+            padding: 1.2rem 0;
+            box-shadow: 0 2px 12px rgba(45, 80, 22, 0.15);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        header .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            font-size: 1.6rem;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 0;
+        }
+
+        nav a {
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            padding: 0.6rem 1.5rem;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 2px;
+            background: var(--accent-gold);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover {
+            color: white;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        nav a:hover::after {
+            width: 70%;
+        }
+
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .slideshow-container {
+            position: relative;
+            width: 100vw;
+            height: calc(100vh - 120px);
+            margin: 0 0 3rem 0;
+            margin-left: calc(-50vw + 50%);
+            margin-top: -76px;
+            overflow: hidden;
+        }
+
+        .slide {
+            display: none;
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            animation: fadeIn 1s;
+        }
+
+        .slide.active {
+            display: block;
+        }
+
+        .slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .slide-controls {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 10;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: rgba(255,255,255,0.4);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .dot.active {
+            background-color: white;
+            width: 10px;
+            border-radius: 50%;
+            border: 2px solid white;
+            box-shadow: 0 0 0 2px rgba(255,255,255,0.3);
+        }
+
+        .arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: transparent;
+            border: none;
+            font-size: 3rem;
+            color: white;
+            padding: 1rem;
+            cursor: pointer;
+            transition: color 0.3s;
+            z-index: 10;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .arrow:hover {
+            color: var(--accent-gold);
+        }
+
+        .arrow.prev { left: 20px; }
+        .arrow.next { right: 20px; }
+
+        section {
+            margin: 4rem 0;
+        }
+
+        h2 {
+            color: var(--primary-green);
+            font-size: 2.8rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            position: relative;
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+
+        h2::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 2px;
+            background: var(--accent-green);
+            margin: 1.2rem auto;
+        }
+
+        .mission-statement {
+            background: white;
+            padding: 3.5rem 4rem;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(45, 80, 22, 0.08);
+            border-left: 4px solid var(--accent-green);
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .mission-statement p {
+            font-size: 1.15rem;
+            line-height: 2;
+            text-align: center;
+            color: var(--dark-text);
+            font-weight: 300;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .team-member {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(45, 80, 22, 0.08);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(45, 80, 22, 0.05);
+        }
+
+        .team-member:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 24px rgba(45, 80, 22, 0.12);
+        }
+
+        .team-member img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .team-info {
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .team-info h3 {
+            color: var(--primary-green);
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .team-info p {
+            color: var(--earth-brown);
+            font-size: 0.95rem;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+        }
+
+        footer {
+            background: linear-gradient(135deg, var(--dark-text), var(--primary-green));
+            color: white;
+            padding: 3rem 0 1rem;
+            margin-top: 5rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-section h3 {
+            color: var(--accent-gold);
+            margin-bottom: 1rem;
+        }
+
+        .footer-section p, .footer-section a {
+            color: rgba(255, 255, 255, 0.85);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+            transition: color 0.3s ease;
+            font-weight: 300;
+        }
+
+        .footer-section a:hover {
+            color: white;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255,255,255,0.15);
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background-color: rgba(255,255,255,0.25);
+            transform: translateY(-2px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding: 1.5rem 0;
+            margin-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .loading {
+            min-height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @media (max-width: 768px) {
+            header .container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 0.5rem;
+                text-align: center;
+            }
+
+            h2 {
+                font-size: 2rem;
+            }
+
+            .slideshow-container {
+                height: 300px;
+                margin-left: calc(-50vw + 50%);
+            }
+
+            .arrow {
+                font-size: 1.5rem;
+                padding: 0.5rem;
+            }
+
+            .mission-statement {
+                padding: 2rem 1.5rem;
+            }
+
+            .team-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>🌳 ArborGreen Foundation</h1>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#mission">Mission</a></li>
+                    <li><a href="#team">Team</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section id="home" style="margin-top: 0;">
+            <div class="slideshow-container">
+                <button class="arrow prev" onclick="changeSlide(-1)">&#10094;</button>
+                <button class="arrow next" onclick="changeSlide(1)">&#10095;</button>
+                <div id="slides"></div>
+                <div class="slide-controls" id="dots"></div>
+            </div>
+        </section>
+
+        <section id="mission">
+            <h2>Our Mission</h2>
+            <div class="mission-statement">
+                <p>
+                    The ArborGreen Foundation is dedicated to fostering a love of learning and literacy by donating books and educational materials to communities in need. We believe that every child deserves access to quality educational resources, and through our collective efforts, we strive to bridge the gap in educational equity. Together, we plant the seeds of knowledge that will grow into a brighter, more informed future for all.
+                </p>
+            </div>
+        </section>
+
+        <section id="team">
+            <h2>Meet Our Team</h2>
+            <div class="team-grid" id="team-grid"></div>
+        </section>
+    </main>
+
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p>📧 Email: info@arborgreenfoundation.org</p>
+                <p>📞 Phone: (555) 123-4567</p>
+                <p>📍 Address: 123 Education Lane<br>Learning City, ST 12345</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <a href="#home">Home</a>
+                <a href="#mission">Our Mission</a>
+                <a href="#team">Our Team</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <div class="footer-section">
+                <h3>Follow Us</h3>
+                <div class="social-links">
+                    <a href="https://instagram.com" target="_blank" aria-label="Instagram">
+                        <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                        </svg>
+                    </a>
+                    <a href="https://facebook.com" target="_blank" aria-label="Facebook">
+                        <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 ArborGreen Foundation. All rights reserved. Empowering communities through education.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Slideshow data with placeholder images
+        const slideshowImages = [
+            {
+                src: 'https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=1024&h=768&fit=crop',
+                alt: 'Students organizing book donations',
+                loaded: false
+            },
+            {
+                src: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1024&h=768&fit=crop',
+                alt: 'Team volunteering at community center',
+                loaded: false
+            },
+            {
+                src: 'https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?w=1024&h=768&fit=crop',
+                alt: 'Children reading donated books',
+                loaded: false
+            },
+            {
+                src: 'https://images.unsplash.com/photo-1491841573634-28140fc7ced7?w=1024&h=768&fit=crop',
+                alt: 'Book collection drive event',
+                loaded: false
+            },
+            {
+                src: 'https://images.unsplash.com/photo-1519682337058-a94d519337bc?w=1024&h=768&fit=crop',
+                alt: 'Team members sorting materials',
+                loaded: false
+            }
+        ];
+
+        // Team data structure (JSON-based)
+        const teamMembers = {
+            team_members: [
+                {
+                    name: "Emma Rodriguez",
+                    role: "President",
+                    image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=512&h=512&fit=crop"
+                },
+                {
+                    name: "Michael Chen",
+                    role: "Vice President",
+                    image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=512&h=512&fit=crop"
+                },
+                {
+                    name: "Sarah Thompson",
+                    role: "Treasurer",
+                    image: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=512&h=512&fit=crop"
+                },
+                {
+                    name: "Lucca Puente",
+                    role: "Media Manager",
+                    image: "/images/team/Lucca.jpg"
+                }
+            ]
+        };
+
+        // Cache for loaded images (simulating caching mechanism)
+        const imageCache = new Map();
+
+        let currentSlide = 0;
+
+        // Lazy loading implementation
+        function lazyLoadImage(src, callback) {
+            if (imageCache.has(src)) {
+                callback(imageCache.get(src));
+                return;
+            }
+
+            const img = new Image();
+            img.onload = () => {
+                imageCache.set(src, img.src);
+                callback(img.src);
+            };
+            img.src = src;
+        }
+
+        // Initialize slideshow
+        function initSlideshow() {
+            const slidesContainer = document.getElementById('slides');
+            const dotsContainer = document.getElementById('dots');
+
+            slideshowImages.forEach((slide, index) => {
+                // Create slide
+                const slideDiv = document.createElement('div');
+                slideDiv.className = 'slide';
+                if (index === 0) slideDiv.classList.add('active');
+
+                const img = document.createElement('img');
+                img.alt = slide.alt;
+                img.loading = 'lazy';
+                
+                // Lazy load the first image immediately, others on demand
+                if (index === 0) {
+                    lazyLoadImage(slide.src, (loadedSrc) => {
+                        img.src = loadedSrc;
+                        slide.loaded = true;
+                    });
+                } else {
+                    img.dataset.src = slide.src;
+                }
+
+                slideDiv.appendChild(img);
+                slidesContainer.appendChild(slideDiv);
+
+                // Create dot
+                const dot = document.createElement('span');
+                dot.className = 'dot';
+                if (index === 0) dot.classList.add('active');
+                dot.onclick = () => goToSlide(index);
+                dotsContainer.appendChild(dot);
+            });
+
+            // Auto-advance slideshow
+            setInterval(() => changeSlide(1), 5000);
+        }
+
+        function changeSlide(direction) {
+            const slides = document.querySelectorAll('.slide');
+            const dots = document.querySelectorAll('.dot');
+
+            slides[currentSlide].classList.remove('active');
+            dots[currentSlide].classList.remove('active');
+
+            currentSlide = (currentSlide + direction + slides.length) % slides.length;
+
+            slides[currentSlide].classList.add('active');
+            dots[currentSlide].classList.add('active');
+
+            // Lazy load the current slide if not yet loaded
+            const currentImage = slideshowImages[currentSlide];
+            if (!currentImage.loaded) {
+                const img = slides[currentSlide].querySelector('img');
+                if (img.dataset.src) {
+                    lazyLoadImage(img.dataset.src, (loadedSrc) => {
+                        img.src = loadedSrc;
+                        currentImage.loaded = true;
+                    });
+                }
+            }
+        }
+
+        function goToSlide(index) {
+            const slides = document.querySelectorAll('.slide');
+            const dots = document.querySelectorAll('.dot');
+
+            slides[currentSlide].classList.remove('active');
+            dots[currentSlide].classList.remove('active');
+
+            currentSlide = index;
+
+            slides[currentSlide].classList.add('active');
+            dots[currentSlide].classList.add('active');
+
+            // Lazy load the current slide if not yet loaded
+            const currentImage = slideshowImages[currentSlide];
+            if (!currentImage.loaded) {
+                const img = slides[currentSlide].querySelector('img');
+                if (img.dataset.src) {
+                    lazyLoadImage(img.dataset.src, (loadedSrc) => {
+                        img.src = loadedSrc;
+                        currentImage.loaded = true;
+                    });
+                }
+            }
+        }
+
+        // Initialize team section
+        function initTeam() {
+            const teamGrid = document.getElementById('team-grid');
+            
+            // Simulate data fetching with caching
+            const cachedTeam = sessionStorage ? null : teamMembers; // Fallback to in-memory
+            const data = cachedTeam || teamMembers;
+
+            data.team_members.forEach(member => {
+                const memberCard = document.createElement('div');
+                memberCard.className = 'team-member';
+
+                const img = document.createElement('img');
+                img.src = member.image;
+                img.alt = member.name;
+                img.loading = 'lazy';
+
+                const info = document.createElement('div');
+                info.className = 'team-info';
+
+                const name = document.createElement('h3');
+                name.textContent = member.name;
+
+                const role = document.createElement('p');
+                role.textContent = member.role;
+
+                info.appendChild(name);
+                info.appendChild(role);
+                memberCard.appendChild(img);
+                memberCard.appendChild(info);
+                teamGrid.appendChild(memberCard);
+            });
+        }
+
+        // Smooth scrolling for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Initialize on load
+        window.addEventListener('DOMContentLoaded', () => {
+            initSlideshow();
+            initTeam();
+        });
+
+        // Performance optimization: Debounce scroll events
+        let scrollTimeout;
+        window.addEventListener('scroll', () => {
+            clearTimeout(scrollTimeout);
+            scrollTimeout = setTimeout(() => {
+                // Additional scroll-based optimizations can be added here
+            }, 150);
+        });
+    </script>
+</body>
+</html>
